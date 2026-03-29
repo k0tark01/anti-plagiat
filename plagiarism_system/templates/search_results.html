@@ -1,0 +1,119 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="page-stack">
+  <section class="hero-banner d-flex flex-wrap justify-content-between align-items-center gap-3">
+    <div>
+      <h1 class="hero-title">Resultats de recherche</h1>
+      <p class="hero-subtitle">Filtrez, comparez et explorez les documents indexes en quelques clics.</p>
+    </div>
+    <a href="{{ url_for('web.home') }}" class="btn btn-outline-light">Retour a l'accueil</a>
+  </section>
+
+  <div class="card section-card shadow-sm mb-1">
+    <div class="card-body">
+      <div class="section-kicker">Filtres</div>
+    <form method="get" action="{{ url_for('web.search_documents') }}" class="row g-3">
+      <div class="col-lg-5">
+        <label for="q" class="form-label">Requete</label>
+        <input type="text" id="q" name="q" class="form-control" value="{{ query }}" required>
+      </div>
+      <div class="col-lg-3">
+        <label for="field" class="form-label">Mode de recherche</label>
+        <select id="field" name="field" class="form-select">
+          <option value="multi" {% if field == 'multi' %}selected{% endif %}>Multi-champs</option>
+          <option value="title" {% if field == 'title' %}selected{% endif %}>Titre</option>
+          <option value="author" {% if field == 'author' %}selected{% endif %}>Auteur</option>
+          <option value="content" {% if field == 'content' %}selected{% endif %}>Contenu</option>
+        </select>
+      </div>
+      <div class="col-lg-2">
+        <label for="filetype" class="form-label">Type de fichier</label>
+        <input type="text" id="filetype" name="filetype" class="form-control" value="{{ filetype_filter }}" placeholder="PDF">
+      </div>
+      <div class="col-lg-2">
+        <label for="year" class="form-label">Annee</label>
+        <input type="text" id="year" name="year" class="form-control" value="{{ year_filter }}" placeholder="2026">
+      </div>
+      <div class="col-12 d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Rechercher</button>
+        <a class="btn btn-outline-secondary" href="{{ url_for('web.search_documents', q=query, field=field) }}">Effacer les filtres facettes</a>
+      </div>
+    </form>
+  </div>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <div class="card section-card shadow-sm">
+      <div class="card-body">
+        <div class="section-kicker">Classement</div>
+        <h2 class="h6 text-muted">{{ results|length }} resultat(s), classes par score de pertinence</h2>
+
+        {% if results %}
+          <div class="table-responsive">
+            <table class="table table-striped align-middle">
+              <thead>
+                <tr>
+                  <th>Titre</th>
+                  <th>Auteur</th>
+                  <th>Type</th>
+                  <th>Annee</th>
+                  <th>Score</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for row in results %}
+                  <tr>
+                    <td>{{ row.title }}<br><small class="text-muted">ID: {{ row.id }}</small></td>
+                    <td>{{ row.author }}</td>
+                    <td>{{ row.filetype }}</td>
+                    <td>{{ row.year }}</td>
+                    <td><span class="badge text-bg-dark">{{ row.score }}</span></td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <p class="text-muted mb-0">Aucun document ne correspond a votre requete.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+    <div class="col-lg-4">
+      <div class="card section-card shadow-sm">
+      <div class="card-body">
+        <div class="section-kicker">Facettes</div>
+        <h3 class="h6">Navigation par facettes</h3>
+
+        <p class="mb-1"><strong>Type de fichier</strong></p>
+        <ul class="small">
+          {% for key, count in facets.filetype.items() %}
+            <li>
+              <a href="{{ url_for('web.search_documents', q=query, field=field, filetype=key, year=year_filter) }}">{{ key }}</a>
+              ({{ count }})
+            </li>
+          {% else %}
+            <li class="text-muted">Aucune donnee de facette.</li>
+          {% endfor %}
+        </ul>
+
+        <p class="mb-1"><strong>Annee</strong></p>
+        <ul class="small">
+          {% for key, count in facets.year.items() %}
+            <li>
+              <a href="{{ url_for('web.search_documents', q=query, field=field, filetype=filetype_filter, year=key) }}">{{ key }}</a>
+              ({{ count }})
+            </li>
+          {% else %}
+            <li class="text-muted">Aucune donnee de facette.</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+{% endblock %}

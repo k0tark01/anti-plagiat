@@ -1,0 +1,288 @@
+:root {
+  --bg-main: #f4f8fd;
+  --bg-surface: rgba(255, 255, 255, 0.9);
+  --text-main: #0f2a42;
+  --text-soft: #5a6f84;
+  --brand: #1688c9;
+  --brand-dark: #0b5f95;
+  --accent: #f4a321;
+  --accent-dark: #df8d09;
+  --danger: #d64545;
+  --border-soft: rgba(19, 71, 110, 0.12);
+  --shadow-lg: 0 22px 55px rgba(13, 58, 97, 0.13);
+  --shadow-md: 0 14px 30px rgba(13, 58, 97, 0.09);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+  color: var(--text-main);
+  background:
+    radial-gradient(circle at 12% -4%, rgba(22, 136, 201, 0.22), transparent 45%),
+    radial-gradient(circle at 92% 2%, rgba(244, 163, 33, 0.2), transparent 38%),
+    var(--bg-main);
+}
+
+.bg-orb {
+  position: fixed;
+  width: 360px;
+  height: 360px;
+  border-radius: 999px;
+  filter: blur(55px);
+  z-index: -1;
+}
+
+.orb-a {
+  left: -130px;
+  top: 110px;
+  background: rgba(22, 136, 201, 0.26);
+}
+
+.orb-b {
+  right: -120px;
+  top: 190px;
+  background: rgba(244, 163, 33, 0.22);
+}
+
+.app-container {
+  max-width: 1240px;
+}
+
+.page-shell {
+  padding-top: 1.2rem;
+  padding-bottom: 2rem;
+}
+
+.page-stack {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.section-card {
+  border-radius: 22px;
+}
+
+.section-card .card-body {
+  padding: 1.4rem 1.45rem;
+}
+
+.section-kicker {
+  margin-bottom: 0.35rem;
+  color: var(--brand-dark);
+  font-family: "Sora", "Segoe UI", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.app-navbar {
+  background: linear-gradient(115deg, #0f3552, #15679d 58%, #ea9918);
+  box-shadow: var(--shadow-md);
+}
+
+.app-brand {
+  font-family: "Sora", "Segoe UI", sans-serif;
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+  color: #f8fbff;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-transform: uppercase;
+}
+
+.brand-logo-wrap {
+  width: 94px;
+  height: 54px;
+  border-radius: 0;
+  overflow: hidden;
+  display: inline-grid;
+  place-items: center;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+.brand-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.brand-logo-fallback {
+  display: none;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  font-family: "Sora", "Segoe UI", sans-serif;
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: #ffffff;
+  background: linear-gradient(120deg, #0b7fab, #f5a524);
+}
+
+.card {
+  border: 1px solid var(--border-soft);
+  border-radius: 20px;
+  box-shadow: var(--shadow-md);
+  background: var(--bg-surface);
+  backdrop-filter: blur(8px);
+}
+
+.card h1,
+.card h2,
+.card h3,
+h1,
+h2,
+h3,
+h4 {
+  font-family: "Sora", "Segoe UI", sans-serif;
+  color: #10273b;
+}
+
+.form-label {
+  color: #2d4962;
+  font-weight: 600;
+}
+
+.form-control,
+.form-select {
+  border-radius: 12px;
+  border: 1px solid #c8d7e4;
+  min-height: 46px;
+  padding-left: 0.85rem;
+  padding-right: 0.85rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #2a87b0;
+  box-shadow: 0 0 0 0.2rem rgba(42, 135, 176, 0.16);
+}
+
+.btn {
+  border-radius: 12px;
+  min-height: 44px;
+  font-weight: 600;
+}
+
+.btn-primary {
+  background: linear-gradient(120deg, var(--brand), #1d95bf);
+  border-color: transparent;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background: linear-gradient(120deg, var(--brand-dark), #157ea2);
+}
+
+.btn-dark {
+  background: linear-gradient(120deg, #0f3552, #136292);
+  border-color: transparent;
+}
+
+.btn-info {
+  color: #fff;
+  border-color: transparent;
+  background: linear-gradient(120deg, var(--accent), var(--accent-dark));
+}
+
+.btn-outline-info {
+  border-color: var(--accent-dark);
+  color: #9c6305;
+}
+
+.badge.text-bg-primary {
+  background: linear-gradient(120deg, #157eb7, #2499d7) !important;
+}
+
+.table thead th {
+  background: #e7f2fb;
+  color: #14324a;
+}
+
+.list-group-item {
+  border-color: #dce9f4;
+  padding: 0.9rem 1rem;
+}
+
+.snippet-preview {
+  display: inline-block;
+  max-width: 100%;
+  color: var(--text-soft) !important;
+  line-height: 1.45;
+}
+
+.hero-banner {
+  padding: 1.2rem 1.4rem;
+  border-radius: 22px;
+  color: #f6fbff;
+  background: linear-gradient(120deg, #0f3552 0%, #157dc0 56%, #ea9918 100%);
+  box-shadow: var(--shadow-lg);
+}
+
+.hero-title {
+  margin: 0;
+  font-size: 1.35rem;
+  font-family: "Sora", "Segoe UI", sans-serif;
+}
+
+.hero-subtitle {
+  margin: 0.35rem 0 0;
+  opacity: 0.95;
+}
+
+.muted-label {
+  color: var(--text-soft);
+}
+
+.app-alert {
+  border-radius: 12px;
+  border-width: 0;
+  box-shadow: var(--shadow-md);
+}
+
+.card,
+.alert,
+.table-responsive {
+  animation: fadeRise 0.35s ease-out;
+}
+
+@keyframes fadeRise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .app-brand {
+    font-size: 0.92rem;
+    gap: 8px;
+  }
+
+  .card {
+    border-radius: 14px;
+  }
+
+  .brand-logo-wrap {
+    width: 72px;
+    height: 42px;
+  }
+
+  .section-card .card-body {
+    padding: 1rem;
+  }
+}

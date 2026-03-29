@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="page-stack">
+  <section class="hero-banner">
+    <h1 class="hero-title">ISITC ANTI PLAGIAT</h1>
+    <p class="hero-subtitle">Analyse, recherche et preuve de similarite dans une interface claire et moderne.</p>
+  </section>
+
+  <div class="card section-card shadow-sm">
+    <div class="card-body">
+      <div class="section-kicker">Recherche</div>
+      <h2 class="h4">Recherche dans les rapports indexes</h2>
+      <p class="text-muted">Recherchez par titre, auteur, contenu ou en mode multi-champs avec classement par pertinence.</p>
+
+      <form method="get" action="{{ url_for('web.search_documents') }}" class="row g-3 pt-1">
+        <div class="col-lg-7">
+          <label for="q" class="form-label">Requete</label>
+          <input type="text" class="form-control" id="q" name="q" placeholder="Entrez des mots-cles ou une phrase" required>
+        </div>
+        <div class="col-lg-3">
+          <label for="field" class="form-label">Mode de recherche</label>
+          <select class="form-select" id="field" name="field">
+            <option value="multi" selected>Multi-champs (titre+auteur+contenu)</option>
+            <option value="title">Titre uniquement</option>
+            <option value="author">Auteur uniquement</option>
+            <option value="content">Contenu uniquement</option>
+          </select>
+        </div>
+        <div class="col-lg-2 d-flex align-items-end">
+          <button type="submit" class="btn btn-dark w-100">Rechercher</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-lg-6">
+      <div class="card section-card shadow-sm h-100">
+      <div class="card-body">
+        <div class="section-kicker">Analyse</div>
+        <h1 class="h4">Analyser un nouveau rapport</h1>
+        <p class="text-muted">Importez un rapport et calculez sa similarite avec la base de references indexees.</p>
+
+        <form method="post" action="{{ url_for('web.analyze_document') }}" enctype="multipart/form-data">
+          <div class="mb-3">
+            <label for="report_file" class="form-label">Document a analyser</label>
+            <input type="file" class="form-control" id="report_file" name="report_file" accept=".pdf,.docx,.xlsx" required>
+          </div>
+          <button type="submit" class="btn btn-primary">Lancer l'analyse</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+    <div class="col-lg-6">
+      <div class="card section-card shadow-sm h-100 border-info">
+      <div class="card-body">
+        <div class="section-kicker">Corpus</div>
+        <h2 class="h4">Chargement en lot du corpus de reference</h2>
+        <p class="text-muted mb-3">Importez plusieurs fichiers d'un coup pour construire la base de comparaison (PDF, DOCX, XLSX).</p>
+
+        <form method="post" action="{{ url_for('web.upload_reference_corpus') }}" enctype="multipart/form-data">
+          <div class="mb-3">
+            <label for="reference_files" class="form-label">Fichiers de reference</label>
+            <input type="file" class="form-control" id="reference_files" name="reference_files" accept=".pdf,.docx,.xlsx" multiple required>
+            <div class="form-text">Astuce: vous pouvez selectionner plusieurs PDF a la fois.</div>
+          </div>
+          <button type="submit" class="btn btn-info">Indexer les references</button>
+        </form>
+
+        <hr>
+        <h3 class="h6">Reindexer les fichiers deja importes</h3>
+        <p class="text-muted">Utilisez cette option apres une mise a jour de l'extraction metadata pour retraiter le dossier uploads/.</p>
+        <form method="post" action="{{ url_for('web.reindex_existing_uploads') }}">
+          <button type="submit" class="btn btn-outline-info">Reindexer les uploads existants</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+{% endblock %}

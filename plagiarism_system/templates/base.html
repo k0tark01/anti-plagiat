@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ISITC ANTI PLAGIAT</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/app.css') }}" rel="stylesheet">
+  </head>
+  <body>
+    <div class="bg-orb orb-a"></div>
+    <div class="bg-orb orb-b"></div>
+
+    <nav class="navbar app-navbar">
+      <div class="container app-container">
+        <a class="navbar-brand app-brand" href="{{ url_for('web.home') }}">
+          <span class="brand-logo-wrap">
+            <img
+              src="{{ url_for('static', filename='img/isitc-logo.png') }}"
+              alt="Logo ISITC"
+              class="brand-logo"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+            >
+            <span class="brand-logo-fallback">IS</span>
+          </span>
+          <span>ISITC ANTI PLAGIAT</span>
+        </a>
+      </div>
+    </nav>
+
+    <main class="container app-container py-4 page-shell">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="alert app-alert alert-{{ 'danger' if category == 'error' else 'info' }}">{{ message }}</div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+    </main>
+  </body>
+</html>
